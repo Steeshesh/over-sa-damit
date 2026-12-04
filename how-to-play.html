@@ -17,8 +17,8 @@
       <label class="nav-toggle" for="nav-check" aria-label="Open menu"><span></span></label>
       <nav class="nav">
         <a href="index.html">Home</a>
-        <a href="about.html">About the Developers</a>
-        <a href="game.html">What is Over Sa Damit?</a>
+        <a href="about.html">About</a>
+        <a href="game.html">Discover</a>
         <a class="active" href="how-to-play.html">How to Play</a>
         <a href="contact.html">Contact</a>
       </nav>
@@ -38,9 +38,9 @@
       <div class="rule-bar">
         <span>Browse the rules :</span>
         <a href="#core">Go first</a>
-        <a href="#setup">Setup</a>
-        <a href="#core">Core &amp; flip</a>
-        <a href="#win">Winning</a>
+        <a href="#preview-setup">Setup</a>
+        <a href="#preview-turn">Core &amp; flip</a>
+        <a href="#preview-win">Winning</a>
       </div>
 
       <article class="featured" id="core">
@@ -51,32 +51,225 @@
         <div class="featured-card">
           <h2>The core loop: Shop, Thrift, or Go Eco</h2>
           <p class="muted">[PLACEHOLDER] Each player rolls, moves, and chooses a path—boutique, ukay pile, or eco tile—then draws a Fashion Fortune card.</p>
-          <a class="btn btn-red" href="#setup" style="margin-top:16px;align-self:flex-start">Read full round</a>
+          <button class="btn btn-red" type="button" data-open-manual="all" style="margin-top:16px;align-self:flex-start">View full manual</button>
         </div>
       </article>
 
       <section class="card-grid">
-        <article class="article-card" id="setup">
-          <div class="ph"><img src="images/play-1.jpg" alt="" /></div>
-          <p class="step-kicker">01 · Setup</p>
-          <h3>Place Pawns &amp; Shuffle Decks</h3>
-          <p class="muted">[PLACEHOLDER] Unfold the board, shuffle Fashion Fortune, and seat everyone with starting cash.</p>
+        <article class="article-card" id="preview-setup">
+          <div class="card-face">
+            <div class="ph"><img src="images/play-1.jpg" alt="" /></div>
+            <div class="card-copy">
+              <p class="step-kicker">01 · Setup</p>
+              <h3>Place Pawns &amp; Shuffle Decks</h3>
+              <p class="muted">Unfold the board, shuffle Fashion Fortune, and seat everyone with starting cash.</p>
+              <button class="btn btn-red view-manual" type="button" data-open-manual="setup">View full manual</button>
+            </div>
+          </div>
         </article>
-        <article class="article-card">
-          <div class="ph"><img src="images/play-2.jpg" alt="" /></div>
-          <p class="step-kicker">02 · Core &amp; flip</p>
-          <h3>Roll, Shop &amp; Draw Twists</h3>
-          <p class="muted">[PLACEHOLDER] On your turn: roll, move, choose a stall, then resolve the card.</p>
+        <article class="article-card" id="preview-turn">
+          <div class="card-face">
+            <div class="ph"><img src="images/play-2.jpg" alt="" /></div>
+            <div class="card-copy">
+              <p class="step-kicker">02 · Core &amp; flip</p>
+              <h3>Roll, Shop &amp; Draw Twists</h3>
+              <p class="muted">On your turn: roll, move, choose a stall, then resolve the card.</p>
+              <button class="btn btn-red view-manual" type="button" data-open-manual="turn">View full manual</button>
+            </div>
+          </div>
         </article>
-        <article class="article-card" id="win">
-          <div class="ph"><img src="images/play-3.jpg" alt="" /></div>
-          <p class="step-kicker">03 · Winning</p>
-          <h3>Eco Tiles &amp; Checkout</h3>
-          <p class="muted">[PLACEHOLDER] Collect looks, manage budget, and be first through Checkout with a complete wardrobe.</p>
+        <article class="article-card" id="preview-win">
+          <div class="card-face">
+            <div class="ph"><img src="images/play-3.jpg" alt="" /></div>
+            <div class="card-copy">
+              <p class="step-kicker">03 · Winning</p>
+              <h3>Eco Tiles &amp; Checkout</h3>
+              <p class="muted">Collect looks, manage budget, and be first through Checkout with a complete wardrobe.</p>
+              <button class="btn btn-red view-manual" type="button" data-open-manual="win">View full manual</button>
+            </div>
+          </div>
         </article>
       </section>
     </div>
   </main>
+
+  <div class="manual-overlay" id="manual-overlay" aria-hidden="true">
+    <article class="manual-panel" data-manual="all" role="dialog" aria-modal="true" aria-labelledby="manual-all-title">
+      <div class="manual-head">
+        <h2 id="manual-all-title">Complete manual</h2>
+        <button class="btn btn-yellow" type="button" data-close-manual aria-label="Close">Close</button>
+      </div>
+      <div class="manual-body">
+        <section class="play-section">
+          <p class="kicker red">01 · Setup</p>
+          <h2>Place pawns &amp; shuffle decks</h2>
+          <p class="muted">[PLACEHOLDER] Replace these steps with the final rulebook sequence.</p>
+          <ol class="step-list">
+            <li><strong>1. Unfold the board</strong><span class="muted">Place it in the center. Leave room for decks and cash.</span></li>
+            <li><strong>2. Shuffle the decks</strong><span class="muted">Shuffle Fashion Fortune and any Look cards. Place them face down.</span></li>
+            <li><strong>3. Seat the table</strong><span class="muted">Each player takes a pawn, starting cash, and sits closest to a starting space.</span></li>
+            <li><strong>4. Choose who goes first</strong><span class="muted">[PLACEHOLDER] Highest roll, or the player wearing the most secondhand pieces.</span></li>
+          </ol>
+        </section>
+        <section class="play-section">
+          <p class="kicker red">What's in the box</p>
+          <h2>Components</h2>
+          <ul class="step-list">
+            <li><strong>Game board</strong><span class="muted">Boutique, Ukay Pile, Eco Tile, and Checkout spaces.</span></li>
+            <li><strong>Player pawns</strong><span class="muted">2–6 pawns, one per player.</span></li>
+            <li><strong>Starting cash</strong><span class="muted">Play money or budget tokens.</span></li>
+            <li><strong>Fashion Fortune deck</strong><span class="muted">Twist, bargain, and mishap cards.</span></li>
+            <li><strong>Look / wardrobe cards</strong><span class="muted">Pieces needed to complete a look before Checkout.</span></li>
+            <li><strong>Dice</strong><span class="muted">Used to move around the board.</span></li>
+          </ul>
+        </section>
+        <section class="play-section">
+          <p class="kicker red">02 · Core &amp; flip</p>
+          <h2>Roll, shop &amp; draw twists</h2>
+          <p class="muted">[PLACEHOLDER] A turn has four beats. Swap in exact timing, costs, and exceptions from the rulebook.</p>
+          <ol class="step-list">
+            <li><strong>1. Roll</strong><span class="muted">Roll the die and move that many spaces.</span></li>
+            <li><strong>2. Land &amp; choose</strong><span class="muted">Resolve the space: Boutique, Ukay Pile, Eco Tile, or Checkout.</span></li>
+            <li><strong>3. Draw a twist</strong><span class="muted">If the space says so, draw a Fashion Fortune card and resolve it immediately.</span></li>
+            <li><strong>4. End your turn</strong><span class="muted">Check budget and wardrobe. Play passes to the left.</span></li>
+          </ol>
+        </section>
+        <section class="play-section">
+          <p class="kicker red">The board</p>
+          <h2>Spaces</h2>
+          <div class="space-grid">
+            <article class="space-card">
+              <p class="step-kicker">Boutique</p>
+              <h3>Shop</h3>
+              <p class="muted">[PLACEHOLDER] Pay more, grab trendier looks, and risk impulse-buy twists.</p>
+            </article>
+            <article class="space-card">
+              <p class="step-kicker">Ukay Pile</p>
+              <h3>Thrift</h3>
+              <p class="muted">[PLACEHOLDER] Spend less, dig for finds, and accept surprise quality.</p>
+            </article>
+            <article class="space-card">
+              <p class="step-kicker">Eco Tile</p>
+              <h3>Go Eco</h3>
+              <p class="muted">[PLACEHOLDER] Repair, rewear, or skip a splurge for a cleaner path to Checkout.</p>
+            </article>
+          </div>
+        </section>
+        <section class="play-section">
+          <p class="kicker red">Deck</p>
+          <h2>Fashion Fortune cards</h2>
+          <p class="muted">[PLACEHOLDER] Draw when a space or action tells you to. Cards can change your budget, your look, or the next player’s turn. Discard after resolving unless the card says otherwise.</p>
+        </section>
+        <section class="play-section">
+          <p class="kicker red">03 · Winning</p>
+          <h2>Objective</h2>
+          <p class="muted">[PLACEHOLDER] Be the first player to complete a wardrobe and pass Checkout without going broke. Balance boutique splurges, ukay finds, and Eco Tiles as you loop the board.</p>
+        </section>
+        <section class="play-section">
+          <p class="kicker red">How the game ends</p>
+          <h2>Eco Tiles &amp; Checkout</h2>
+          <p class="muted">[PLACEHOLDER] First player to reach Checkout with a complete wardrobe and enough budget wins. If two players arrive on the same round, [PLACEHOLDER tie-break: most Eco Tiles, leftover cash, or fewest impulse buys].</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="manual-panel" data-manual="setup" role="dialog" aria-modal="true" aria-labelledby="manual-setup-title">
+      <div class="manual-head">
+        <h2 id="manual-setup-title">01 · Setup</h2>
+        <button class="btn btn-yellow" type="button" data-close-manual aria-label="Close">Close</button>
+      </div>
+      <div class="manual-body">
+        <section class="play-section">
+          <p class="kicker red">Before you start</p>
+          <h2>Place pawns &amp; shuffle decks</h2>
+          <p class="muted">[PLACEHOLDER] Replace these steps with the final rulebook sequence.</p>
+          <ol class="step-list">
+            <li><strong>1. Unfold the board</strong><span class="muted">Place it in the center. Leave room for decks and cash.</span></li>
+            <li><strong>2. Shuffle the decks</strong><span class="muted">Shuffle Fashion Fortune and any Look cards. Place them face down.</span></li>
+            <li><strong>3. Seat the table</strong><span class="muted">Each player takes a pawn, starting cash, and sits closest to a starting space.</span></li>
+            <li><strong>4. Choose who goes first</strong><span class="muted">[PLACEHOLDER] Highest roll, or the player wearing the most secondhand pieces.</span></li>
+          </ol>
+        </section>
+        <section class="play-section">
+          <p class="kicker red">What's in the box</p>
+          <h2>Components</h2>
+          <ul class="step-list">
+            <li><strong>Game board</strong><span class="muted">Boutique, Ukay Pile, Eco Tile, and Checkout spaces.</span></li>
+            <li><strong>Player pawns</strong><span class="muted">2–6 pawns, one per player.</span></li>
+            <li><strong>Starting cash</strong><span class="muted">Play money or budget tokens.</span></li>
+            <li><strong>Fashion Fortune deck</strong><span class="muted">Twist, bargain, and mishap cards.</span></li>
+            <li><strong>Look / wardrobe cards</strong><span class="muted">Pieces needed to complete a look before Checkout.</span></li>
+            <li><strong>Dice</strong><span class="muted">Used to move around the board.</span></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <article class="manual-panel" data-manual="turn" role="dialog" aria-modal="true" aria-labelledby="manual-turn-title">
+      <div class="manual-head">
+        <h2 id="manual-turn-title">02 · Core &amp; flip</h2>
+        <button class="btn btn-yellow" type="button" data-close-manual aria-label="Close">Close</button>
+      </div>
+      <div class="manual-body">
+        <section class="play-section">
+          <p class="kicker red">On your turn</p>
+          <h2>Roll, shop &amp; draw twists</h2>
+          <p class="muted">[PLACEHOLDER] A turn has four beats. Swap in exact timing, costs, and exceptions from the rulebook.</p>
+          <ol class="step-list">
+            <li><strong>1. Roll</strong><span class="muted">Roll the die and move that many spaces.</span></li>
+            <li><strong>2. Land &amp; choose</strong><span class="muted">Resolve the space: Boutique, Ukay Pile, Eco Tile, or Checkout.</span></li>
+            <li><strong>3. Draw a twist</strong><span class="muted">If the space says so, draw a Fashion Fortune card and resolve it immediately.</span></li>
+            <li><strong>4. End your turn</strong><span class="muted">Check budget and wardrobe. Play passes to the left.</span></li>
+          </ol>
+        </section>
+        <section class="play-section">
+          <p class="kicker red">The board</p>
+          <h2>Spaces</h2>
+          <div class="space-grid">
+            <article class="space-card">
+              <p class="step-kicker">Boutique</p>
+              <h3>Shop</h3>
+              <p class="muted">[PLACEHOLDER] Pay more, grab trendier looks, and risk impulse-buy twists.</p>
+            </article>
+            <article class="space-card">
+              <p class="step-kicker">Ukay Pile</p>
+              <h3>Thrift</h3>
+              <p class="muted">[PLACEHOLDER] Spend less, dig for finds, and accept surprise quality.</p>
+            </article>
+            <article class="space-card">
+              <p class="step-kicker">Eco Tile</p>
+              <h3>Go Eco</h3>
+              <p class="muted">[PLACEHOLDER] Repair, rewear, or skip a splurge for a cleaner path to Checkout.</p>
+            </article>
+          </div>
+        </section>
+        <section class="play-section">
+          <p class="kicker red">Deck</p>
+          <h2>Fashion Fortune cards</h2>
+          <p class="muted">[PLACEHOLDER] Draw when a space or action tells you to. Cards can change your budget, your look, or the next player’s turn. Discard after resolving unless the card says otherwise.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="manual-panel" data-manual="win" role="dialog" aria-modal="true" aria-labelledby="manual-win-title">
+      <div class="manual-head">
+        <h2 id="manual-win-title">03 · Winning</h2>
+        <button class="btn btn-yellow" type="button" data-close-manual aria-label="Close">Close</button>
+      </div>
+      <div class="manual-body">
+        <section class="play-section">
+          <p class="kicker red">Goal of the game</p>
+          <h2>Objective</h2>
+          <p class="muted">[PLACEHOLDER] Be the first player to complete a wardrobe and pass Checkout without going broke. Balance boutique splurges, ukay finds, and Eco Tiles as you loop the board.</p>
+        </section>
+        <section class="play-section">
+          <p class="kicker red">How the game ends</p>
+          <h2>Eco Tiles &amp; Checkout</h2>
+          <p class="muted">[PLACEHOLDER] First player to reach Checkout with a complete wardrobe and enough budget wins. If two players arrive on the same round, [PLACEHOLDER tie-break: most Eco Tiles, leftover cash, or fewest impulse buys].</p>
+        </section>
+      </div>
+    </article>
+  </div>
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
@@ -86,13 +279,17 @@
           <span class="brand-name">Over Sa Damit</span>
         </a>
         <p>[PLACEHOLDER] A tabletop board game about fashion, thrift, and community by Berntley Productions.</p>
+        <a class="footer-social" href="https://www.instagram.com/berntleyproductions" target="_blank" rel="noopener noreferrer" aria-label="Berntley Productions on Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm11 1.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+          <span>Instagram</span>
+        </a>
       </div>
       <div>
         <h4>Explore</h4>
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About the Developers</a></li>
-          <li><a href="game.html">What is Over Sa Damit?</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="game.html">Discover</a></li>
           <li><a href="how-to-play.html">How to Play</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -111,5 +308,48 @@
       <span>Over Sa Damit · Tabletop Edition</span>
     </div>
   </footer>
+  <script src="js/page-motion.js" defer></script>
+  <script>
+    (function () {
+      var overlay = document.getElementById("manual-overlay");
+      if (!overlay) return;
+      var panels = overlay.querySelectorAll(".manual-panel");
+
+      function openManual(id) {
+        panels.forEach(function (panel) {
+          panel.classList.toggle("is-active", panel.getAttribute("data-manual") === id);
+        });
+        overlay.classList.add("is-open");
+        overlay.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        var active = overlay.querySelector(".manual-panel.is-active .manual-body");
+        if (active) active.scrollTop = 0;
+      }
+
+      function closeManual() {
+        overlay.classList.remove("is-open");
+        overlay.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        panels.forEach(function (panel) {
+          panel.classList.remove("is-active");
+        });
+      }
+
+      document.querySelectorAll("[data-open-manual]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openManual(btn.getAttribute("data-open-manual"));
+        });
+      });
+      overlay.querySelectorAll("[data-close-manual]").forEach(function (btn) {
+        btn.addEventListener("click", closeManual);
+      });
+      overlay.addEventListener("click", function (e) {
+        if (e.target === overlay) closeManual();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && overlay.classList.contains("is-open")) closeManual();
+      });
+    })();
+  </script>
 </body>
 </html>
