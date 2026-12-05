@@ -1,3 +1,14 @@
+/* Remove index.html from the homepage URL */
+if (window.location.pathname.endsWith("/index.html")) {
+  const cleanPath = window.location.pathname.slice(0, -"index.html".length);
+
+  window.history.replaceState(
+    null,
+    "",
+    cleanPath + window.location.search + window.location.hash
+  );
+}
+
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var navigating = false;
@@ -72,7 +83,7 @@
   if (reduce || !("IntersectionObserver" in window)) return;
 
   var nodes = document.querySelectorAll(
-    ".story, .shop-band, .feature-row, .cta-band, .page-block:not(:first-child) > .wrap > .kicker, .page-block:not(:first-child) > .wrap > h2, .page-block:not(:first-child) > .wrap > p, .goal-card, .preview-head, .preview-grid .ph, .rule-bar, .featured, .article-card, .contact-strip, .info-card, .studio-loc, .form-card, .site-footer"
+    ".story, .shop-band, .feature-row, .cta-band, .page-block:not(:first-child) > .wrap > .kicker, .page-block:not(:first-child) > .wrap > h2, .page-block:not(:first-child) > .wrap > p, .goal-card, .preview-head, .preview-grid .ph, .rule-bar, .featured, .article-card, .contact-strip, .info-card, .studio-loc, .form-card, .site-footer, .about-intro, .mv-card, .origin-card, .team-band, .creator-card"
   );
 
   for (var i = 0; i < nodes.length; i++) {

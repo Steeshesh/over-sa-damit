@@ -5,16 +5,237 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Discover | Over Sa Damit</title>
   <link rel="stylesheet" href="css/styles.css" />
+
+  <style>
+    /* Discover page only */
+    .discover-main-image {
+      min-height: 320px;
+      border-radius: 12px;
+    }
+
+    /* Core Concept card */
+    .core-concept-section,
+    .project-advocacy-section,
+    .triple-a-section,
+    .game-highlights-section,
+    .board-preview-section {
+      padding-top: 0;
+    }
+
+    .core-concept-card {
+      width: 100%;
+      max-width: 1100px;
+      margin-inline: auto;
+      padding: clamp(28px, 4vw, 48px);
+      background: var(--paper);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .core-concept-card h2 {
+      margin-bottom: 18px;
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+    }
+
+    .core-concept-card .muted {
+      line-height: 1.75;
+    }
+
+    .core-concept-card .muted + .muted {
+      margin-top: 16px;
+    }
+
+    /* Mission and Vision */
+    .project-advocacy-heading {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .project-advocacy-heading .kicker,
+    .project-advocacy-heading h2 {
+      text-align: center;
+    }
+
+    .project-advocacy-heading h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+    }
+
+    /* Triple A */
+    .triple-a-subheadline {
+      margin-top: 12px;
+    }
+
+    /* Game Highlights */
+    .game-highlights-heading {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .game-highlights-heading .kicker {
+      text-align: center;
+    }
+
+    .game-highlights-heading h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .game-highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .game-highlight-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+      background: var(--paper);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      transition:
+        transform 0.35s var(--ease-in),
+        box-shadow 0.35s var(--ease-in);
+    }
+
+    .game-highlight-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 38px rgba(18, 44, 78, 0.16);
+    }
+
+    .game-highlight-image {
+      position: relative;
+      width: 100%;
+      min-height: 260px;
+      overflow: hidden;
+      background: var(--blue-soft);
+    }
+
+    .game-highlight-image img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.45s var(--ease-in);
+    }
+
+    .game-highlight-card:hover .game-highlight-image img {
+      transform: scale(1.04);
+    }
+
+    .game-highlight-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: clamp(24px, 3vw, 34px);
+    }
+
+    .game-highlight-content h3 {
+      margin-bottom: 14px;
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+    }
+
+    .game-highlight-intro {
+      margin-bottom: 20px;
+    }
+
+    .game-highlight-list {
+      display: grid;
+      gap: 20px;
+      margin: 0 0 26px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .game-highlight-list li {
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .game-highlight-list li::before {
+      content: "";
+      position: absolute;
+      top: 0.65em;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      background: var(--red);
+      border-radius: 50%;
+    }
+
+    .game-highlight-list strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--blue);
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+    }
+
+    .game-highlight-list span {
+      display: block;
+      line-height: 1.65;
+    }
+
+    .game-highlight-button {
+      width: fit-content;
+      margin-top: auto;
+    }
+
+    @media (max-width: 900px) {
+      .game-highlights-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .game-highlight-image {
+        min-height: 300px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .discover-main-image {
+        min-height: 240px;
+      }
+
+      .core-concept-card {
+        padding: 24px 20px;
+      }
+
+      .game-highlight-image {
+        min-height: 220px;
+      }
+
+      .game-highlight-content {
+        padding: 24px 20px;
+      }
+
+      .game-highlight-button {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
+
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="logo" href="index.html" aria-label="Over Sa Damit home">
-        <img class="logo-mark" src="images/logo1.png" alt="" />
-        <span class="logo-text">Over Sa Damit<small>Berntley Productions</small></span>
+      <a class="logo" href="index.html">
+        <img
+          class="logo-mark"
+          src="images/bentley-logo.png"
+          alt="Berntley Productions"
+        />
       </a>
+
       <input id="nav-check" type="checkbox" />
-      <label class="nav-toggle" for="nav-check" aria-label="Open menu"><span></span></label>
+
+      <label class="nav-toggle" for="nav-check" aria-label="Open menu">
+        <span></span>
+      </label>
+
       <nav class="nav">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
@@ -26,96 +247,355 @@
   </header>
 
   <main>
+    <!-- About the game -->
     <section class="page-block">
       <div class="wrap intro-split">
         <div>
           <p class="kicker red">About the board game</p>
+
           <h1>What is Over Sa Damit?</h1>
-          <p class="muted">[PLACEHOLDER game description] Over Sa Damit is a fast-paced tabletop board game where players loop through trendy boutiques, thriftware, Ukay Piles, and Eco Tiles—balancing risk, budget, and environmental impact on their way to Checkout.</p>
+
+          <p class="muted">
+            [PLACEHOLDER game description] Over Sa Damit is a fast-paced
+            tabletop board game where players loop through trendy boutiques,
+            thriftware, Ukay Piles, and Eco Tiles—balancing risk, budget, and
+            environmental impact on their way to Checkout.
+          </p>
+
           <div class="pills">
             <span class="pill">2–6 Players</span>
             <span class="pill">45–60 Min</span>
             <span class="pill">Ages 10+</span>
           </div>
         </div>
-        <div class="ph" style="min-height:320px;border-radius:12px"><img src="images/game-main.jpg" alt="Game components" /></div>
-      </div>
-    </section>
 
-    <section class="page-block trailer-block" id="trailer">
-      <div class="wrap">
-        <p class="kicker red">Discover</p>
-        <h2>Watch Trailer</h2>
-        <p class="muted">[PLACEHOLDER] An edited teaser and game introduction for Over Sa Damit—meet the loop, the looks, and the table energy before you play.</p>
-        <div class="trailer-frame">
-          <iframe
-            title="Over Sa Damit trailer"
-            src="https://www.youtube.com/embed/VIDEO_ID"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-            loading="lazy">
-          </iframe>
+        <div class="ph discover-main-image">
+          <img
+            src="images/game-main.png"
+            alt="Over Sa Damit game components"
+          />
         </div>
       </div>
     </section>
 
-    <section class="page-block" style="padding-top:0">
+    <!-- Core Concept -->
+    <section
+      class="page-block"
+      style="
+        padding: clamp(56px, 8vw, 96px) 0;
+        background-color: #1d4e89;
+      "
+    >
+      <div class="wrap">
+        <div style="max-width: 1100px; margin-inline: auto;">
+          <p
+            class="kicker"
+            style="
+              margin-bottom: 12px;
+              color: #f4c430;
+            "
+          >
+            The game at its core
+          </p>
+
+          <h2
+            style="
+              margin-bottom: 22px;
+              color: #fffdf8;
+              font-size: clamp(1.9rem, 4vw, 3rem);
+            "
+          >
+            The Core Concept: Fashion Meets Sustainability
+          </h2>
+
+          <p
+            style="
+              color: #fffdf8;
+              line-height: 1.8;
+            "
+          >
+            Every garment in our closets carries a story—and an environmental
+            footprint. In Over Sa Damit, players step into the shoes of everyday
+            Filipino shoppers navigating changing trends, tempting retail sales,
+            and secondhand markets.
+          </p>
+
+          <p
+            style="
+              margin-top: 18px;
+              color: #fffdf8;
+              line-height: 1.8;
+            "
+          >
+            Rather than rewarding reckless spending or overflowing wardrobes,
+            the game mirrors the tension between fast-fashion convenience and
+            conscious consumption. Every purchase, resell, and outfit choice
+            affects both your wallet (Philippine Pearls) and your ecological
+            standing (Sustainability Points), culminating in a Final Fashion
+            Check where smart, sustainable styling wins the crown.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission and Vision -->
+    <section
+        class="page-block project-advocacy-section"
+        style="padding-top: clamp(56px, 8vw, 96px);"
+      >
+      <div class="wrap">
+        <div class="project-advocacy-heading">
+          <p class="kicker red">Project Advocacy</p>
+          <h2>Mission &amp; Vision</h2>
+        </div>
+
+        <div class="mv-grid">
+          <article class="mv-card">
+            <h3>Project Mission</h3>
+
+            <p class="muted">
+              To educate players on the environmental footprint of clothing
+              production and impulse consumption by gamifying smart budgeting,
+              secondhand shopping, and sustainable material choices.
+            </p>
+          </article>
+
+          <article class="mv-card">
+            <h3>Project Vision</h3>
+
+            <p class="muted">
+              To cultivate a generation of mindful fashion consumers who value
+              garment longevity, circular fashion, and environmental
+              accountability—both on the board and in their real-life
+              wardrobes.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Triple A Advocacy -->
+    <section class="page-block triple-a-section">
       <div class="wrap">
         <p class="kicker red">Why we made it</p>
-        <h2>The Goals of Over Sa Damit</h2>
-        <p class="muted">[PLACEHOLDER] Beyond winning the round, Over Sa Damit is built around three core goals for every table.</p>
+
+        <h2>The Triple A Advocacy</h2>
+
+        <p class="muted triple-a-subheadline">
+          Beyond winning the round, Over Sa Damit is built around three core
+          pillars inspired by our thesis research:
+        </p>
+
         <div class="goals-grid">
           <article class="goal-card">
             <div class="goal-ico r">01</div>
-            <h3>Spark Fashion Awareness</h3>
-            <p class="muted">[PLACEHOLDER] Introduce an upcoming flash about impulse buying and “fast checkout” culture.</p>
+
+            <h3>Awareness</h3>
+
+            <p class="muted">
+              Shed light on the hidden environmental costs of fast
+              fashion—from synthetic microplastics and fossil fuel dependence
+              to textile waste—through real-time “Did You Know?” tiles and
+              material impact scores.
+            </p>
           </article>
+
           <article class="goal-card">
             <div class="goal-ico y">02</div>
-            <h3>Celebrate Ukay Culture</h3>
-            <p class="muted">[PLACEHOLDER] Highlight the joy of secondhand finds, smart budgeting, and wearable found-treasure hunting.</p>
+
+            <h3>Action / Accountability</h3>
+
+            <p class="muted">
+              Encourage intentional wardrobe building by rewarding players who
+              thrift at the Ukay-Ukay, resell unused garments, and choose
+              low-impact natural fibers like organic cotton, linen, and hemp.
+            </p>
           </article>
+
           <article class="goal-card">
             <div class="goal-ico b">03</div>
-            <h3>Connect Around the Table</h3>
-            <p class="muted">[PLACEHOLDER] Create an excuse to share stories, luck, and friendly table chaos.</p>
+
+            <h3>Advocacy / Appreciation</h3>
+
+            <p class="muted">
+              Spark meaningful conversations around the table that extend
+              beyond game night, turning everyday Filipinos into active
+              advocates for circular fashion and smarter consumption.
+            </p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="page-block" style="padding-top:0">
+    <!-- Game Highlights -->
+    <section class="page-block game-highlights-section">
       <div class="wrap">
-        <div class="preview-head">
-          <div>
-            <p class="kicker red">Inside the box</p>
-            <h2>Board &amp; Marketing Preview</h2>
-          </div>
-          <a class="btn btn-yellow" href="how-to-play.html">Read How to Play</a>
+        <div class="game-highlights-heading">
+          <p class="kicker red">Explore the experience</p>
+          <h2>Game Highlights</h2>
         </div>
-        <div class="preview-grid">
-          <div class="ph"><img src="images/game-board.jpg" alt="Game board" /></div>
-          <div class="ph"><img src="images/game-cards.jpg" alt="Cards and tokens" /></div>
+
+        <div class="game-highlights-grid">
+          <!-- First card -->
+          <article class="game-highlight-card">
+            <div class="game-highlight-image">
+              <img
+                src="images/game-board.png"
+                alt="Over Sa Damit game board and shopping spaces"
+              />
+            </div>
+
+            <div class="game-highlight-content">
+              <p class="kicker red">Game Highlights</p>
+
+              <h3>What Makes It Unique</h3>
+
+              <p class="muted game-highlight-intro">
+                From ukay-ukay treasure hunts and local tiangge stalls to
+                fabric Sustainability Points, every move blends Filipino
+                shopping culture with conscious style.
+              </p>
+
+              <ul class="game-highlight-list">
+                <li>
+                  <strong>Real-World Material Scoring</strong>
+
+                  <span class="muted">
+                    Every Clothing Card carries a Sustainability Point (SP)
+                    value from -5 to +5 based on its fabric origin—rewarding
+                    natural fibers such as Organic Cotton, Linen, and Hemp,
+                    while penalizing high-impact synthetics such as Polyester,
+                    Nylon, Acrylic, and Spandex during the Final Fashion Check.
+                  </span>
+                </li>
+
+                <li>
+                  <strong>Filipino Shopping Culture on the Board</strong>
+
+                  <span class="muted">
+                    Navigate familiar retail spaces—from Tiangge stalls and
+                    local boutiques such as Timo, Sheesh, and Betch to big
+                    retail stores such as HAY KNO, SARA, and LOLO, plus the
+                    Ukay-Ukay secondhand pile—all using Philippine Pearls as
+                    currency.
+                  </span>
+                </li>
+
+                <li>
+                  <strong>Style Meets Strategy</strong>
+
+                  <span class="muted">
+                    Complete color-coordinated outfits across six categories:
+                    Smart Casual, Casual, Business Formal, Beachwear,
+                    Athleisure, and Cocktail, while balancing your budget and
+                    dodging Fashion Fortune twists.
+                  </span>
+                </li>
+              </ul>
+
+              <a
+                class="btn btn-yellow game-highlight-button"
+                href="how-to-play.html"
+              >
+                See the Game
+              </a>
+            </div>
+          </article>
+
+          <!-- Second card -->
+          <article class="game-highlight-card">
+            <div class="game-highlight-image">
+              <img
+                src="images/game-card.png"
+                alt="Over Sa Damit cards, tokens, and game components"
+              />
+            </div>
+
+            <div class="game-highlight-content">
+              <p class="kicker red">Inside the Box &amp; Components</p>
+
+              <h3>Inside the Box &amp; Components</h3>
+
+              <ul class="game-highlight-list">
+                <li>
+                  <strong>The Game Board</strong>
+
+                  <span class="muted">
+                    Features dynamic spaces including Store Spaces, Ukay-Ukay
+                    zones, Eco Tiles, Angpao rewards, Did You Know? trivia
+                    spaces, and Needle &amp; Thread shortcuts.
+                  </span>
+                </li>
+
+                <li>
+                  <strong>Clothing &amp; Fashion Fortune Decks</strong>
+
+                  <span class="muted">
+                    Illustrated garments spanning Tops, Bottoms, Shoes, and
+                    Accessories across six color categories, paired with
+                    unpredictable Fashion Fortune and Eco Cards.
+                  </span>
+                </li>
+
+                <li>
+                  <strong>Philippine Pearls &amp; Player Tokens</strong>
+
+                  <span class="muted">
+                    Custom currency and player pieces designed for 2 to 6
+                    players.
+                  </span>
+                </li>
+              </ul>
+
+              <a
+                class="btn btn-yellow game-highlight-button"
+                href="how-to-play.html"
+              >
+                See the Game
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
+
+    
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <a class="footer-brand" href="index.html" aria-label="Over Sa Damit home">
-          <img class="logo-mark" src="images/logo1.png" alt="" />
-          <span class="brand-name">Over Sa Damit</span>
-        </a>
-        <p>[PLACEHOLDER] A tabletop board game about fashion, thrift, and community by Berntley Productions.</p>
-        <a class="footer-social" href="https://www.instagram.com/berntleyproductions" target="_blank" rel="noopener noreferrer" aria-label="Berntley Productions on Instagram">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm11 1.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+        <div class="footer-brand">
+          <img
+            class="logo-mark"
+            src="images/bentley4-logo.png"
+            alt="Berntley Productions"
+          />
+        </div>
+
+        <p>
+          A tabletop board game about fashion, thrift, and
+          community by Berntley Productions.
+        </p>
+
+        <a
+          class="footer-social"
+          href="https://www.instagram.com/oversadamitph"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="oversadamitph on Instagram"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm11 1.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+          </svg>
+
           <span>Instagram</span>
         </a>
       </div>
+
       <div>
         <h4>Explore</h4>
+
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
@@ -124,20 +604,33 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
+
       <div>
         <h4>Game Specs</h4>
-        <p>2–6 Players<br />Ages 10+<br />45–60 Minute Playtime</p>
+
+        <p>
+          2–6 Players<br />
+          Ages 10+<br />
+          45–60 Minute Playtime
+        </p>
       </div>
+
       <div>
         <h4>Berntley Productions</h4>
-        <p>LPU Manila, Intramuros, Manila<br />hello@berntleyproductions.com</p>
+
+        <p>
+          LPU Manila, Intramuros, Manila<br />
+          hello@berntleyproductions.com
+        </p>
       </div>
     </div>
+
     <div class="wrap legal">
       <span>© Berntley Productions. All rights reserved.</span>
       <span>Over Sa Damit · Tabletop Edition</span>
     </div>
   </footer>
+
   <script src="js/page-motion.js" defer></script>
 </body>
 </html>

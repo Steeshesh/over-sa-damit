@@ -5,16 +5,334 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>How to Play | Over Sa Damit</title>
   <link rel="stylesheet" href="css/styles.css" />
+
+  <style>
+    /* ---------- Inside the Box slider ---------- */
+    .inside-box-section {
+      padding: 28px 0 72px;
+    }
+
+    .inside-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .inside-box-heading {
+      max-width: 760px;
+    }
+
+    .inside-box-heading h2 {
+      margin-bottom: 12px;
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .inside-box-heading .muted {
+      max-width: 65ch;
+      line-height: 1.7;
+    }
+
+    .inside-box-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .inside-box-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      min-width: 48px;
+      height: 48px;
+      min-height: 48px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--blue);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .inside-box-arrow svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .inside-box-arrow:hover,
+    .inside-box-arrow:focus-visible {
+      background: var(--red);
+      color: var(--cream);
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .inside-box-arrow:active {
+      transform: scale(0.96);
+    }
+
+    .inside-box-arrow:hover,
+    .inside-box-arrow:focus-visible {
+      background: var(--red);
+      color: var(--cream);
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .inside-box-track {
+      display: flex;
+      gap: 18px;
+      width: 100%;
+      padding: 8px 2px 22px;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-color: var(--blue) var(--blue-soft);
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .inside-box-track::-webkit-scrollbar {
+      height: 9px;
+    }
+
+    .inside-box-track::-webkit-scrollbar-track {
+      background: var(--blue-soft);
+      border-radius: 999px;
+    }
+
+    .inside-box-track::-webkit-scrollbar-thumb {
+      background: var(--blue);
+      border-radius: 999px;
+    }
+
+    .inside-box-card {
+      flex: 0 0 calc((100% - 36px) / 3);
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+
+    .inside-box-card .card-face {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 650px;
+      overflow: hidden;
+      background: var(--paper);
+      border-radius: 16px;
+      box-shadow: none;
+      transition: transform 0.35s var(--ease-in);
+    }
+
+    .inside-box-card:hover .card-face,
+    .inside-box-card:focus-within .card-face {
+      transform: translateY(-6px);
+    }
+
+    .inside-box-card .card-image {
+      position: relative;
+      width: 100%;
+      min-height: 220px;
+      overflow: hidden;
+      background: var(--blue-soft);
+      flex-shrink: 0;
+    }
+
+    .inside-box-card .card-image img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.45s var(--ease-in);
+    }
+
+    .inside-box-card:hover .card-image img,
+    .inside-box-card:focus-within .card-image img {
+      transform: scale(1.04);
+    }
+
+    .inside-box-card .card-copy {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 28px 24px;
+    }
+
+    .inside-box-card .step-kicker {
+      margin-bottom: 10px;
+      color: var(--blue);
+      line-height: 1.4;
+    }
+
+    .inside-box-card h3 {
+      margin-bottom: 14px;
+      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      line-height: 1.25;
+    }
+
+    .inside-box-card .card-copy > .muted {
+      margin-bottom: 28px;
+      line-height: 1.75;
+    }
+
+    .inside-box-card .view-function {
+      width: fit-content;
+      margin-top: auto;
+      flex-shrink: 0;
+    }
+
+    /* Manual tables */
+    .manual-table-wrap {
+      width: 100%;
+      margin-top: 16px;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(29, 78, 137, 0.12);
+    }
+
+    .manual-table {
+      width: 100%;
+      min-width: 480px;
+      border-collapse: collapse;
+      background: var(--paper);
+    }
+
+    .manual-table th,
+    .manual-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(29, 78, 137, 0.12);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .manual-table th {
+      background: var(--blue);
+      color: var(--cream);
+      font-family: var(--font-display);
+      font-weight: 400;
+    }
+
+    .manual-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .manual-table .table-total td {
+      color: var(--blue);
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+
+    .manual-note {
+      margin-top: 14px;
+      padding: 16px;
+      background: var(--blue-soft);
+      border-radius: 12px;
+      color: var(--blue);
+    }
+
+    /* Tablet */
+    @media (max-width: 1024px) {
+      .inside-box-card {
+        flex-basis: calc((100% - 18px) / 2);
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .inside-box-section {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .inside-box-head {
+        display: contents;
+      }
+
+      .inside-box-heading {
+        order: 1;
+        margin-bottom: 20px;
+      }
+
+      .inside-box-track {
+        order: 2;
+      }
+
+      .inside-box-controls {
+        order: 3;
+        margin-top: 14px;
+        justify-content: center; /* centered under the cards */
+        width: 100%;
+      }
+
+      .inside-box-card {
+        flex-basis: min(86vw, 360px);
+      }
+
+      .inside-box-card .card-face {
+        min-height: 610px;
+      }
+
+      .inside-box-card .card-copy {
+        padding: 24px 20px;
+      }
+
+      .inside-box-card .view-function {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .inside-box-head {
+        display: contents;
+      }
+
+      .inside-box-controls {
+        margin-top: 12px;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .inside-box-card {
+        flex-basis: calc(100vw - 48px);
+      }
+
+      .inside-box-card .card-face {
+        min-height: 0;
+      }
+    }
+  </style>
 </head>
+
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="logo" href="index.html" aria-label="Over Sa Damit home">
-        <img class="logo-mark" src="images/logo1.png" alt="" />
-        <span class="logo-text">Over Sa Damit<small>Berntley Productions</small></span>
+      <a class="logo" href="index.html">
+        <img
+          class="logo-mark"
+          src="images/bentley-logo.png"
+          alt="Berntley Productions"
+        />
       </a>
+
       <input id="nav-check" type="checkbox" />
-      <label class="nav-toggle" for="nav-check" aria-label="Open menu"><span></span></label>
+
+      <label class="nav-toggle" for="nav-check" aria-label="Open menu">
+        <span></span>
+      </label>
+
       <nav class="nav">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
@@ -26,246 +344,1023 @@
   </header>
 
   <main>
+    <!-- Hero -->
     <section class="hero-photo hero-compact">
-      <div class="ph bg"><img src="images/play-hero.jpg" alt="" /></div>
+      <div class="ph bg">
+        <img
+          src="images/how-to-play.png"
+          alt="Over Sa Damit game setup"
+        />
+      </div>
+
       <div class="content">
         <h1>HOW TO PLAY</h1>
-        <p class="lede" style="letter-spacing:.14em;text-transform:uppercase;font-size:.78rem">Everything you need to set up the board, draft cards, and reach checkout first.</p>
+
+        <p
+          class="lede"
+          style="
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+          "
+        >
+          Everything you need to setup the board, draft cards, and reach
+          checkout first.
+        </p>
       </div>
     </section>
 
     <div class="wrap">
+      <!-- Jump links -->
       <div class="rule-bar">
-        <span>Browse the rules :</span>
-        <a href="#core">Go first</a>
-        <a href="#preview-setup">Setup</a>
-        <a href="#preview-turn">Core &amp; flip</a>
-        <a href="#preview-win">Winning</a>
+        <span>Browse the rules:</span>
+        <a href="#core">Go First</a>
+        <a href="#inside-the-box">Setup</a>
+        <a href="#inside-the-box">Core &amp; Flip</a>
+        <a href="#inside-the-box">Winning</a>
       </div>
 
+      <!-- Featured card -->
       <article class="featured" id="core">
         <div class="ph featured-media">
-          <img src="images/play-featured.jpg" alt="" />
+          <img
+            src="images/about-hero.png"
+            alt="Players enjoying Over Sa Damit"
+          />
           <span class="badge">Read this</span>
         </div>
+
         <div class="featured-card">
-          <h2>The core loop: Shop, Thrift, or Go Eco</h2>
-          <p class="muted">[PLACEHOLDER] Each player rolls, moves, and chooses a path—boutique, ukay pile, or eco tile—then draws a Fashion Fortune card.</p>
-          <button class="btn btn-red" type="button" data-open-manual="all" style="margin-top:16px;align-self:flex-start">View full manual</button>
+          <h2>The Core Loop: Roll, Shop, or Thrift</h2>
+
+          <p class="muted">
+            Become the most successful—and sustainable—fashion consumer at
+            the table. Manage your Philippine Pearls, build color-coordinated
+            outfits, hunt for secondhand gems at the <em>Ukay-Ukay</em>, and
+            balance your Eco Points before the final checkout.
+          </p>
+
+          <button
+            class="btn btn-red"
+            type="button"
+            data-open-manual="all"
+            style="margin-top: 16px; align-self: flex-start;"
+          >
+            View full manual
+          </button>
         </div>
       </article>
 
-      <section class="card-grid">
-        <article class="article-card" id="preview-setup">
-          <div class="card-face">
-            <div class="ph"><img src="images/play-1.jpg" alt="" /></div>
-            <div class="card-copy">
-              <p class="step-kicker">01 · Setup</p>
-              <h3>Place Pawns &amp; Shuffle Decks</h3>
-              <p class="muted">Unfold the board, shuffle Fashion Fortune, and seat everyone with starting cash.</p>
-              <button class="btn btn-red view-manual" type="button" data-open-manual="setup">View full manual</button>
-            </div>
+      <!-- Inside the Box slider -->
+      <section class="inside-box-section" id="inside-the-box">
+        <div class="inside-box-head">
+          <div class="inside-box-heading">
+            <p class="kicker red">Game essentials</p>
+            <h2>Inside the Box</h2>
+
+            <p class="muted">
+              Explore the core turns, decks, Philippine Pearl economy, and
+              sustainability scoring before your first roll.
+            </p>
           </div>
-        </article>
-        <article class="article-card" id="preview-turn">
-          <div class="card-face">
-            <div class="ph"><img src="images/play-2.jpg" alt="" /></div>
-            <div class="card-copy">
-              <p class="step-kicker">02 · Core &amp; flip</p>
-              <h3>Roll, Shop &amp; Draw Twists</h3>
-              <p class="muted">On your turn: roll, move, choose a stall, then resolve the card.</p>
-              <button class="btn btn-red view-manual" type="button" data-open-manual="turn">View full manual</button>
-            </div>
+
+          <div class="inside-box-controls" aria-label="Card navigation">
+            <button
+              class="inside-box-arrow"
+              id="inside-box-prev"
+              type="button"
+              aria-label="Scroll cards left"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 12H5"></path>
+                <path d="m11 6-6 6 6 6"></path>
+              </svg>
+            </button>
+
+            <button
+              class="inside-box-arrow"
+              id="inside-box-next"
+              type="button"
+              aria-label="Scroll cards right"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </button>
           </div>
-        </article>
-        <article class="article-card" id="preview-win">
-          <div class="card-face">
-            <div class="ph"><img src="images/play-3.jpg" alt="" /></div>
-            <div class="card-copy">
-              <p class="step-kicker">03 · Winning</p>
-              <h3>Eco Tiles &amp; Checkout</h3>
-              <p class="muted">Collect looks, manage budget, and be first through Checkout with a complete wardrobe.</p>
-              <button class="btn btn-red view-manual" type="button" data-open-manual="win">View full manual</button>
+        </div>
+
+        <div class="inside-box-track" id="inside-box-track">
+          <!-- Card 01 -->
+          <article class="inside-box-card">
+            <div class="card-face">
+              <div class="card-image">
+                <img
+                  src="images/about-hero.png"
+                  alt="Preparing the Over Sa Damit game"
+                />
+              </div>
+
+              <div class="card-copy">
+                <p class="step-kicker">01 · Go First &amp; Setup</p>
+
+                <h3>Prepare the Game &amp; Roll for Turn Order</h3>
+
+                <p class="muted">
+                  Everyone rolls one die—highest roll goes first. Unfold the
+                  board, shuffle the Clothing and Fashion Fortune decks, and
+                  prepare to build a 4-piece color-coordinated outfit: Top,
+                  Bottom, Accessory, and Shoes.
+                </p>
+
+                <button
+                  class="btn btn-red view-function"
+                  type="button"
+                  data-open-manual="setup"
+                >
+                  View function
+                </button>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="inside-box-card">
+            <div class="card-face">
+              <div class="card-image">
+                <img
+                  src="images/how-to-play.png"
+                  alt="Philippine Pearls game currency"
+                />
+              </div>
+
+              <div class="card-copy">
+                <p class="step-kicker">
+                  02 · Manage Your Philippine Pearls
+                </p>
+
+                <h3>Manage Your Philippine Pearls</h3>
+
+                <p class="muted">
+                  Budget wisely across stores, ukay resells, Angpao luck, tax
+                  tiles, and end-game Eco Point fines or rewards.
+                </p>
+
+                <button
+                  class="btn btn-red view-function"
+                  type="button"
+                  data-open-manual="money"
+                >
+                  View function
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="inside-box-card">
+            <div class="card-face">
+              <div class="card-image">
+                <img
+                  src="images/card2.png"
+                  alt="Clothing, Fashion Fortune, and Eco decks"
+                />
+              </div>
+
+              <div class="card-copy">
+                <p class="step-kicker">03 · Core &amp; Flip</p>
+
+                <h3>Clothing, Fortune &amp; Eco Decks</h3>
+
+                <p class="muted">
+                  Draft garments across six outfit categories, trigger
+                  unexpected Fashion Fortune twists, and collect Eco Cards
+                  for bonus rewards.
+                </p>
+
+                <button
+                  class="btn btn-red view-function"
+                  type="button"
+                  data-open-manual="decks"
+                >
+                  View function
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 04 -->
+          <article class="inside-box-card">
+            <div class="card-face">
+              <div class="card-image">
+                <img
+                  src="images/game-card.png"
+                  alt="Clothing Card garment specifications"
+                />
+              </div>
+
+              <div class="card-copy">
+                <p class="step-kicker">
+                  04 · Read Your Garment Specs
+                </p>
+
+                <h3>Read Your Garment Specs</h3>
+
+                <p class="muted">
+                  Check every card's fabric origin, Sustainability Points
+                  from -5 to +5 SP, brand-new Purchase Price, and secondhand
+                  Ukay-Ukay value.
+                </p>
+
+                <button
+                  class="btn btn-red view-function"
+                  type="button"
+                  data-open-manual="specs"
+                >
+                  View function
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 05 -->
+          <article class="inside-box-card">
+            <div class="card-face">
+              <div class="card-image">
+                <img
+                  src="images/CARD 5.png"
+                  alt="Shopping for new and secondhand garments"
+                />
+              </div>
+
+              <div class="card-copy">
+                <p class="step-kicker">
+                  05 · Shop Brand-New or Hunt Secondhand
+                </p>
+
+                <h3>Shop Brand-New or Hunt Secondhand</h3>
+
+                <p class="muted">
+                  Acquire garments by landing on Small or Big Stores, buying
+                  directly from the Clothing Pile at Purchase Value, or
+                  thrifting from the Ukay-Ukay at Selling Value.
+                </p>
+
+                <button
+                  class="btn btn-red view-function"
+                  type="button"
+                  data-open-manual="shopping"
+                >
+                  View function
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 06 -->
+          <article class="inside-box-card">
+            <div class="card-face">
+              <div class="card-image">
+                <img
+                  src="images/CARD 6.png"
+                  alt="Sustainability Point rewards and fines"
+                />
+              </div>
+
+              <div class="card-copy">
+                <p class="step-kicker">
+                  06 · Good for the Planet, Good for Your Wallet
+                </p>
+
+                <h3>Good for the Planet, Good for Your Wallet</h3>
+
+                <p class="muted">
+                  Earn positive points from natural fibers like linen and
+                  hemp—or face fines for synthetics—when your Final Net Eco
+                  Points are settled at checkout.
+                </p>
+
+                <button
+                  class="btn btn-red view-function"
+                  type="button"
+                  data-open-manual="eco"
+                >
+                  View function
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
       </section>
     </div>
   </main>
 
-  <div class="manual-overlay" id="manual-overlay" aria-hidden="true">
-    <article class="manual-panel" data-manual="all" role="dialog" aria-modal="true" aria-labelledby="manual-all-title">
+  <!-- Manual overlay -->
+  <div
+    class="manual-overlay"
+    id="manual-overlay"
+    aria-hidden="true"
+  >
+    <!-- Complete manual -->
+    <article
+      class="manual-panel"
+      data-manual="all"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="manual-all-title"
+    >
       <div class="manual-head">
-        <h2 id="manual-all-title">Complete manual</h2>
-        <button class="btn btn-yellow" type="button" data-close-manual aria-label="Close">Close</button>
+        <h2 id="manual-all-title">Complete Manual</h2>
+
+        <button
+          class="btn btn-yellow"
+          type="button"
+          data-close-manual
+          aria-label="Close"
+        >
+          Close
+        </button>
       </div>
+
+      <div class="manual-body" id="complete-manual-body">
+        <!-- The six sections are inserted here automatically. -->
+      </div>
+    </article>
+
+    <!-- 01: Setup -->
+    <article
+      class="manual-panel"
+      data-manual="setup"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="manual-setup-title"
+    >
+      <div class="manual-head">
+        <h2 id="manual-setup-title">01 · Go First &amp; Setup</h2>
+
+        <button
+          class="btn btn-yellow"
+          type="button"
+          data-close-manual
+          aria-label="Close"
+        >
+          Close
+        </button>
+      </div>
+
       <div class="manual-body">
         <section class="play-section">
-          <p class="kicker red">01 · Setup</p>
-          <h2>Place pawns &amp; shuffle decks</h2>
-          <p class="muted">[PLACEHOLDER] Replace these steps with the final rulebook sequence.</p>
-          <ol class="step-list">
-            <li><strong>1. Unfold the board</strong><span class="muted">Place it in the center. Leave room for decks and cash.</span></li>
-            <li><strong>2. Shuffle the decks</strong><span class="muted">Shuffle Fashion Fortune and any Look cards. Place them face down.</span></li>
-            <li><strong>3. Seat the table</strong><span class="muted">Each player takes a pawn, starting cash, and sits closest to a starting space.</span></li>
-            <li><strong>4. Choose who goes first</strong><span class="muted">[PLACEHOLDER] Highest roll, or the player wearing the most secondhand pieces.</span></li>
-          </ol>
+          <p class="kicker red">Before starting</p>
+          <h2>Prepare the Game &amp; Roll for Turn Order</h2>
+
+          <p class="muted">
+            Before starting the game, prepare the game board, cards, tokens,
+            and Bank to ensure that all players understand their roles and
+            the flow of the game.
+          </p>
         </section>
+
         <section class="play-section">
-          <p class="kicker red">What's in the box</p>
-          <h2>Components</h2>
+          <h2>1. Prepare the Game Board</h2>
+
           <ul class="step-list">
-            <li><strong>Game board</strong><span class="muted">Boutique, Ukay Pile, Eco Tile, and Checkout spaces.</span></li>
-            <li><strong>Player pawns</strong><span class="muted">2–6 pawns, one per player.</span></li>
-            <li><strong>Starting cash</strong><span class="muted">Play money or budget tokens.</span></li>
-            <li><strong>Fashion Fortune deck</strong><span class="muted">Twist, bargain, and mishap cards.</span></li>
-            <li><strong>Look / wardrobe cards</strong><span class="muted">Pieces needed to complete a look before Checkout.</span></li>
-            <li><strong>Dice</strong><span class="muted">Used to move around the board.</span></li>
+            <li>
+              <strong>Place the board</strong>
+              <span class="muted">
+                Place the game board on a flat playing surface where all
+                players can easily access it.
+              </span>
+            </li>
+
+            <li>
+              <strong>Check the spaces</strong>
+              <span class="muted">
+                Make sure the Start Space, Store Spaces, special spaces, and
+                Finish Space are clearly visible.
+              </span>
+            </li>
+
+            <li>
+              <strong>Position the tokens</strong>
+              <span class="muted">
+                Place all player tokens on the designated Start Space.
+              </span>
+            </li>
           </ul>
         </section>
+
         <section class="play-section">
-          <p class="kicker red">02 · Core &amp; flip</p>
-          <h2>Roll, shop &amp; draw twists</h2>
-          <p class="muted">[PLACEHOLDER] A turn has four beats. Swap in exact timing, costs, and exceptions from the rulebook.</p>
-          <ol class="step-list">
-            <li><strong>1. Roll</strong><span class="muted">Roll the die and move that many spaces.</span></li>
-            <li><strong>2. Land &amp; choose</strong><span class="muted">Resolve the space: Boutique, Ukay Pile, Eco Tile, or Checkout.</span></li>
-            <li><strong>3. Draw a twist</strong><span class="muted">If the space says so, draw a Fashion Fortune card and resolve it immediately.</span></li>
-            <li><strong>4. End your turn</strong><span class="muted">Check budget and wardrobe. Play passes to the left.</span></li>
-          </ol>
+          <h2>2. Prepare the Game Materials</h2>
+
+          <ul class="step-list">
+            <li>
+              <strong>Clothing Cards</strong>
+              <span class="muted">
+                Shuffle the Clothing Cards and place them face down in the
+                designated pile. Set aside three random Clothing Cards and
+                place them in the Ukay Pile.
+              </span>
+            </li>
+
+            <li>
+              <strong>Eco Cards</strong>
+              <span class="muted">
+                Shuffle the Eco Cards and place them face down in their
+                designated pile.
+              </span>
+            </li>
+
+            <li>
+              <strong>Philippine Pearls and dice</strong>
+              <span class="muted">
+                Prepare the Philippine Pearls and set aside the dice for
+                player turns.
+              </span>
+            </li>
+          </ul>
         </section>
+
         <section class="play-section">
-          <p class="kicker red">The board</p>
-          <h2>Spaces</h2>
-          <div class="space-grid">
-            <article class="space-card">
-              <p class="step-kicker">Boutique</p>
-              <h3>Shop</h3>
-              <p class="muted">[PLACEHOLDER] Pay more, grab trendier looks, and risk impulse-buy twists.</p>
-            </article>
-            <article class="space-card">
-              <p class="step-kicker">Ukay Pile</p>
-              <h3>Thrift</h3>
-              <p class="muted">[PLACEHOLDER] Spend less, dig for finds, and accept surprise quality.</p>
-            </article>
-            <article class="space-card">
-              <p class="step-kicker">Eco Tile</p>
-              <h3>Go Eco</h3>
-              <p class="muted">[PLACEHOLDER] Repair, rewear, or skip a splurge for a cleaner path to Checkout.</p>
-            </article>
-          </div>
+          <h2>3. Assign the Kahera</h2>
+
+          <p class="muted">
+            Select one player or a designated non-player to act as the
+            Kahera. The Kahera manages the Philippine Pearls and handles all
+            payments, purchases, fines, rewards, and change throughout the
+            game.
+          </p>
         </section>
+
         <section class="play-section">
-          <p class="kicker red">Deck</p>
-          <h2>Fashion Fortune cards</h2>
-          <p class="muted">[PLACEHOLDER] Draw when a space or action tells you to. Cards can change your budget, your look, or the next player’s turn. Discard after resolving unless the card says otherwise.</p>
+          <h2>4. Distribute Starting Clothing Cards</h2>
+
+          <p class="muted">
+            Randomly draw and distribute four Clothing Cards to each player.
+            Players keep these cards in their personal wardrobe or basket.
+            These cards contribute to outfit completion and the Final Net Eco
+            Points calculation.
+          </p>
         </section>
+
         <section class="play-section">
-          <p class="kicker red">03 · Winning</p>
-          <h2>Objective</h2>
-          <p class="muted">[PLACEHOLDER] Be the first player to complete a wardrobe and pass Checkout without going broke. Balance boutique splurges, ukay finds, and Eco Tiles as you loop the board.</p>
+          <h2>5. Distribute Starting Money</h2>
+
+          <p class="muted">
+            Each player receives ₱1,500 in Philippine Pearls from the Bank.
+            The available denominations are ₱1, ₱5, ₱10, ₱20, ₱50, ₱100, and
+            ₱500.
+          </p>
         </section>
+
         <section class="play-section">
-          <p class="kicker red">How the game ends</p>
-          <h2>Eco Tiles &amp; Checkout</h2>
-          <p class="muted">[PLACEHOLDER] First player to reach Checkout with a complete wardrobe and enough budget wins. If two players arrive on the same round, [PLACEHOLDER tie-break: most Eco Tiles, leftover cash, or fewest impulse buys].</p>
+          <h2>6. Determine the Playing Order</h2>
+
+          <p class="muted">
+            Each player rolls the dice once. The player with the highest
+            number goes first. Turns proceed clockwise from the first player.
+          </p>
         </section>
       </div>
     </article>
 
-    <article class="manual-panel" data-manual="setup" role="dialog" aria-modal="true" aria-labelledby="manual-setup-title">
+    <!-- 02: Philippine Pearls -->
+    <article
+      class="manual-panel"
+      data-manual="money"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="manual-money-title"
+    >
       <div class="manual-head">
-        <h2 id="manual-setup-title">01 · Setup</h2>
-        <button class="btn btn-yellow" type="button" data-close-manual aria-label="Close">Close</button>
+        <h2 id="manual-money-title">02 · Philippine Pearls</h2>
+
+        <button
+          class="btn btn-yellow"
+          type="button"
+          data-close-manual
+          aria-label="Close"
+        >
+          Close
+        </button>
       </div>
+
       <div class="manual-body">
         <section class="play-section">
-          <p class="kicker red">Before you start</p>
-          <h2>Place pawns &amp; shuffle decks</h2>
-          <p class="muted">[PLACEHOLDER] Replace these steps with the final rulebook sequence.</p>
-          <ol class="step-list">
-            <li><strong>1. Unfold the board</strong><span class="muted">Place it in the center. Leave room for decks and cash.</span></li>
-            <li><strong>2. Shuffle the decks</strong><span class="muted">Shuffle Fashion Fortune and any Look cards. Place them face down.</span></li>
-            <li><strong>3. Seat the table</strong><span class="muted">Each player takes a pawn, starting cash, and sits closest to a starting space.</span></li>
-            <li><strong>4. Choose who goes first</strong><span class="muted">[PLACEHOLDER] Highest roll, or the player wearing the most secondhand pieces.</span></li>
-          </ol>
+          <p class="kicker red">Game economy</p>
+          <h2>Manage Your Philippine Pearls</h2>
+
+          <p class="muted">
+            Each player receives ₱1,500 in Philippine Pearls from the Bank
+            before the game begins. The available denominations are ₱1, ₱5,
+            ₱10, ₱20, ₱50, ₱100, and ₱500.
+          </p>
+
+          <p class="muted" style="margin-top: 12px;">
+            The Kahera distributes the starting money equally to all players.
+          </p>
         </section>
+
         <section class="play-section">
-          <p class="kicker red">What's in the box</p>
-          <h2>Components</h2>
+          <h2>Suggested ₱1,500 Breakdown</h2>
+
+          <div class="manual-table-wrap">
+            <table class="manual-table">
+              <thead>
+                <tr>
+                  <th>Denomination</th>
+                  <th>Quantity</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>₱500</td>
+                  <td>2</td>
+                  <td>₱1,000</td>
+                </tr>
+                <tr>
+                  <td>₱100</td>
+                  <td>3</td>
+                  <td>₱300</td>
+                </tr>
+                <tr>
+                  <td>₱50</td>
+                  <td>2</td>
+                  <td>₱100</td>
+                </tr>
+                <tr>
+                  <td>₱20</td>
+                  <td>3</td>
+                  <td>₱60</td>
+                </tr>
+                <tr>
+                  <td>₱10</td>
+                  <td>2</td>
+                  <td>₱20</td>
+                </tr>
+                <tr>
+                  <td>₱5</td>
+                  <td>2</td>
+                  <td>₱10</td>
+                </tr>
+                <tr>
+                  <td>₱1</td>
+                  <td>10</td>
+                  <td>₱10</td>
+                </tr>
+                <tr class="table-total">
+                  <td>Total</td>
+                  <td>24 bills</td>
+                  <td>₱1,500</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="play-section">
+          <h2>Using Your Money</h2>
+
+          <p class="muted">
+            Players use their Philippine Pearls to purchase clothing, pay
+            store fees, settle fines, and complete other monetary
+            transactions.
+          </p>
+
+          <p class="manual-note">
+            The Kahera manages the remaining currency and provides change
+            whenever necessary.
+          </p>
+        </section>
+      </div>
+    </article>
+
+    <!-- 03: Decks -->
+    <article
+      class="manual-panel"
+      data-manual="decks"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="manual-decks-title"
+    >
+      <div class="manual-head">
+        <h2 id="manual-decks-title">03 · Core &amp; Flip</h2>
+
+        <button
+          class="btn btn-yellow"
+          type="button"
+          data-close-manual
+          aria-label="Close"
+        >
+          Close
+        </button>
+      </div>
+
+      <div class="manual-body">
+        <section class="play-section">
+          <p class="kicker red">Know the cards</p>
+          <h2>Clothing, Fortune &amp; Eco Decks</h2>
+
+          <p class="muted">
+            These are the cards you will encounter during the game. Get to
+            know how they work and familiarize yourself with their functions
+            to strategize and win.
+          </p>
+        </section>
+
+        <section class="play-section">
+          <h2>Eco Cards</h2>
+
+          <p class="muted">
+            Eco Tiles reward players for performing sustainable acts. Each
+            card contains unique good deeds that promote sustainability, and
+            players receive a monetary reward when they land on its tile.
+          </p>
+
+          <p class="muted" style="margin-top: 12px;">
+            The additional rewards received by players are counted during the
+            final settlement.
+          </p>
+        </section>
+
+        <section class="play-section">
+          <h2>Fashion Fortune</h2>
+
+          <p class="muted">
+            Fashion Fortune Cards contain unique effects that may cause
+            movement, require players to discard clothing, command players to
+            pay tax, and more.
+          </p>
+
+          <p class="muted" style="margin-top: 12px;">
+            Draw the top card from the Fashion Fortune deck, read it aloud,
+            follow its instructions, and return the resolved card to the
+            bottom of the deck.
+          </p>
+        </section>
+
+        <section class="play-section">
+          <h2>Clothing Cards</h2>
+
+          <p class="muted">
+            Clothing Cards contain individual garments that players buy,
+            sell, and combine to build complete color-coordinated outfits.
+            Every card challenges players to balance style, budget, and
+            environmental impact.
+          </p>
+
           <ul class="step-list">
-            <li><strong>Game board</strong><span class="muted">Boutique, Ukay Pile, Eco Tile, and Checkout spaces.</span></li>
-            <li><strong>Player pawns</strong><span class="muted">2–6 pawns, one per player.</span></li>
-            <li><strong>Starting cash</strong><span class="muted">Play money or budget tokens.</span></li>
-            <li><strong>Fashion Fortune deck</strong><span class="muted">Twist, bargain, and mishap cards.</span></li>
-            <li><strong>Look / wardrobe cards</strong><span class="muted">Pieces needed to complete a look before Checkout.</span></li>
-            <li><strong>Dice</strong><span class="muted">Used to move around the board.</span></li>
+            <li>
+              <strong>Four garment types</strong>
+              <span class="muted">
+                Top, Bottom, Accessory, and Shoes.
+              </span>
+            </li>
+
+            <li>
+              <strong>Six color categories</strong>
+              <span class="muted">
+                Green, Purple, Yellow, Orange, Red, and Blue.
+              </span>
+            </li>
+
+            <li>
+              <strong>Six outfit styles</strong>
+              <span class="muted">
+                Smart Casual, Casual, Business Formal, Beachwear, Athleisure,
+                and Cocktail.
+              </span>
+            </li>
           </ul>
         </section>
       </div>
     </article>
 
-    <article class="manual-panel" data-manual="turn" role="dialog" aria-modal="true" aria-labelledby="manual-turn-title">
+    <!-- 04: Garment specifications -->
+    <article
+      class="manual-panel"
+      data-manual="specs"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="manual-specs-title"
+    >
       <div class="manual-head">
-        <h2 id="manual-turn-title">02 · Core &amp; flip</h2>
-        <button class="btn btn-yellow" type="button" data-close-manual aria-label="Close">Close</button>
+        <h2 id="manual-specs-title">04 · Garment Specs</h2>
+
+        <button
+          class="btn btn-yellow"
+          type="button"
+          data-close-manual
+          aria-label="Close"
+        >
+          Close
+        </button>
       </div>
+
       <div class="manual-body">
         <section class="play-section">
-          <p class="kicker red">On your turn</p>
-          <h2>Roll, shop &amp; draw twists</h2>
-          <p class="muted">[PLACEHOLDER] A turn has four beats. Swap in exact timing, costs, and exceptions from the rulebook.</p>
-          <ol class="step-list">
-            <li><strong>1. Roll</strong><span class="muted">Roll the die and move that many spaces.</span></li>
-            <li><strong>2. Land &amp; choose</strong><span class="muted">Resolve the space: Boutique, Ukay Pile, Eco Tile, or Checkout.</span></li>
-            <li><strong>3. Draw a twist</strong><span class="muted">If the space says so, draw a Fashion Fortune card and resolve it immediately.</span></li>
-            <li><strong>4. End your turn</strong><span class="muted">Check budget and wardrobe. Play passes to the left.</span></li>
-          </ol>
+          <p class="kicker red">Clothing Card anatomy</p>
+          <h2>Read Your Garment Specs</h2>
+
+          <p class="muted">
+            Every Clothing Card has information that differs depending on its
+            specifications.
+          </p>
+
+          <ul class="step-list">
+            <li>
+              <strong>Clothing Name</strong>
+              <span class="muted">
+                The name assigned to the individual clothing item.
+              </span>
+            </li>
+
+            <li>
+              <strong>Sustainability Points</strong>
+              <span class="muted">
+                A value from 1 to 5 with a positive or negative sign. The
+                points are based on the sustainability of the garment's
+                material origin.
+              </span>
+            </li>
+
+            <li>
+              <strong>Material Origin</strong>
+              <span class="muted">
+                The material from which the clothing item is made.
+              </span>
+            </li>
+
+            <li>
+              <strong>Purchasing Price</strong>
+              <span class="muted">
+                The amount paid when buying the item from the Clothing Card
+                pile.
+              </span>
+            </li>
+
+            <li>
+              <strong>Ukay-Ukay Price</strong>
+              <span class="muted">
+                The selling or secondhand value paid when buying the item
+                from the Ukay-Ukay Pile.
+              </span>
+            </li>
+          </ul>
         </section>
+
         <section class="play-section">
-          <p class="kicker red">The board</p>
-          <h2>Spaces</h2>
-          <div class="space-grid">
-            <article class="space-card">
-              <p class="step-kicker">Boutique</p>
-              <h3>Shop</h3>
-              <p class="muted">[PLACEHOLDER] Pay more, grab trendier looks, and risk impulse-buy twists.</p>
-            </article>
-            <article class="space-card">
-              <p class="step-kicker">Ukay Pile</p>
-              <h3>Thrift</h3>
-              <p class="muted">[PLACEHOLDER] Spend less, dig for finds, and accept surprise quality.</p>
-            </article>
-            <article class="space-card">
-              <p class="step-kicker">Eco Tile</p>
-              <h3>Go Eco</h3>
-              <p class="muted">[PLACEHOLDER] Repair, rewear, or skip a splurge for a cleaner path to Checkout.</p>
-            </article>
-          </div>
-        </section>
-        <section class="play-section">
-          <p class="kicker red">Deck</p>
-          <h2>Fashion Fortune cards</h2>
-          <p class="muted">[PLACEHOLDER] Draw when a space or action tells you to. Cards can change your budget, your look, or the next player’s turn. Discard after resolving unless the card says otherwise.</p>
+          <p class="kicker red">Color guide</p>
+          <h2>Categories and Outfits</h2>
+
+          <p class="muted">
+            Each card belongs to a fashion category and is color-coded so
+            players can easily recognize and remember it.
+          </p>
+
+          <ul class="step-list">
+            <li>
+              <strong>Smart Casual Outfits</strong>
+              <span class="muted">Green</span>
+            </li>
+
+            <li>
+              <strong>Casual Outfits</strong>
+              <span class="muted">Purple</span>
+            </li>
+
+            <li>
+              <strong>Business Formal Outfits</strong>
+              <span class="muted">Yellow</span>
+            </li>
+
+            <li>
+              <strong>Athleisure Outfits</strong>
+              <span class="muted">Orange</span>
+            </li>
+
+            <li>
+              <strong>Beachwear Outfits</strong>
+              <span class="muted">Red</span>
+            </li>
+
+            <li>
+              <strong>Cocktail Outfits</strong>
+              <span class="muted">Blue</span>
+            </li>
+          </ul>
         </section>
       </div>
     </article>
 
-    <article class="manual-panel" data-manual="win" role="dialog" aria-modal="true" aria-labelledby="manual-win-title">
+    <!-- 05: Shopping -->
+    <article
+      class="manual-panel"
+      data-manual="shopping"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="manual-shopping-title"
+    >
       <div class="manual-head">
-        <h2 id="manual-win-title">03 · Winning</h2>
-        <button class="btn btn-yellow" type="button" data-close-manual aria-label="Close">Close</button>
+        <h2 id="manual-shopping-title">05 · Shopping</h2>
+
+        <button
+          class="btn btn-yellow"
+          type="button"
+          data-close-manual
+          aria-label="Close"
+        >
+          Close
+        </button>
       </div>
+
       <div class="manual-body">
         <section class="play-section">
-          <p class="kicker red">Goal of the game</p>
-          <h2>Objective</h2>
-          <p class="muted">[PLACEHOLDER] Be the first player to complete a wardrobe and pass Checkout without going broke. Balance boutique splurges, ukay finds, and Eco Tiles as you loop the board.</p>
+          <p class="kicker red">Acquire garments</p>
+          <h2>Shop Brand-New or Hunt Secondhand</h2>
+
+          <p class="muted">
+            During your turn, you have multiple opportunities to acquire a
+            Clothing Card.
+          </p>
+
+          <ol class="step-list">
+            <li>
+              <strong>1. Land on Shops</strong>
+              <span class="muted">
+                Landing on a Small Store allows you to take one random
+                Clothing Card from the top of the pile. Landing on a Big
+                Store allows you to select one Clothing Card from the top
+                three cards.
+              </span>
+            </li>
+
+            <li>
+              <strong>2. Shop at the Ukay-Ukay</strong>
+              <span class="muted">
+                Choose an available secondhand Clothing Card and pay its
+                listed Selling Value.
+              </span>
+            </li>
+
+            <li>
+              <strong>3. Shop from the Clothing Card Pile</strong>
+              <span class="muted">
+                Choose the topmost Clothing Card from the pile and pay its
+                listed Purchase Value.
+              </span>
+            </li>
+          </ol>
         </section>
+
         <section class="play-section">
-          <p class="kicker red">How the game ends</p>
-          <h2>Eco Tiles &amp; Checkout</h2>
-          <p class="muted">[PLACEHOLDER] First player to reach Checkout with a complete wardrobe and enough budget wins. If two players arrive on the same round, [PLACEHOLDER tie-break: most Eco Tiles, leftover cash, or fewest impulse buys].</p>
+          <p class="kicker red">Outfit rewards</p>
+          <h2>Monetary Reward for Outfits</h2>
+
+          <ul class="step-list">
+            <li>
+              <strong>Completed Outfits</strong>
+              <span class="muted">
+                One completed outfit from the same category earns a ₱500
+                Philippine Pearls bonus. Its Sustainability Points are no
+                longer included with the player's incomplete Clothing Cards.
+                Every additional completed outfit category earns another
+                ₱500.
+              </span>
+            </li>
+
+            <li>
+              <strong>Incomplete Outfits</strong>
+              <span class="muted">
+                Players without a completed color category do not receive the
+                outfit bonus. However, all Sustainability Points from their
+                incomplete Clothing Cards are added together and settled
+                using the Sustainability Points scoring chart.
+              </span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <!-- 06: Sustainability -->
+    <article
+      class="manual-panel"
+      data-manual="eco"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="manual-eco-title"
+    >
+      <div class="manual-head">
+        <h2 id="manual-eco-title">06 · Sustainability</h2>
+
+        <button
+          class="btn btn-yellow"
+          type="button"
+          data-close-manual
+          aria-label="Close"
+        >
+          Close
+        </button>
+      </div>
+
+      <div class="manual-body">
+        <section class="play-section">
+          <p class="kicker red">Eco scoring</p>
+          <h2>Good for the Planet, Good for Your Wallet</h2>
+
+          <p class="muted">
+            Every Clothing Card carries a Sustainability Point rating from 1
+            to 5 with a positive or negative sign. This rating reflects the
+            environmental footprint of its fabric origin.
+          </p>
+        </section>
+
+        <section class="play-section">
+          <h2>Positive Sustainability Points</h2>
+
+          <p class="muted">
+            Natural, low-impact materials such as Organic Cotton, Linen, and
+            Hemp reduce water waste, chemical pollution, and textile waste.
+            These sustainable and circular fibers earn positive
+            Sustainability Points.
+          </p>
+        </section>
+
+        <section class="play-section">
+          <h2>Negative Sustainability Points</h2>
+
+          <p class="muted">
+            Petroleum-based and energy-intensive fabrics such as Polyester,
+            Nylon, Acrylic, and Spandex contribute to greenhouse gas
+            emissions and microplastic pollution. These materials receive
+            negative Sustainability Points.
+          </p>
+        </section>
+
+        <section class="play-section">
+          <p class="kicker red">Final settlement</p>
+          <h2>Final Net Eco Point Table</h2>
+
+          <p class="muted">
+            During the Final Fashion Check, combine the positive and negative
+            Sustainability Points from your Clothing Cards and any Eco Card
+            rewards. Your final score determines whether you pay a fine or
+            receive a cash reward.
+          </p>
+
+          <div class="manual-table-wrap">
+            <table class="manual-table">
+              <thead>
+                <tr>
+                  <th>Negative Points</th>
+                  <th>Fine</th>
+                  <th>Positive Points</th>
+                  <th>Reward</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>-1 to -5</td>
+                  <td>Pay ₱150</td>
+                  <td>1 to 5</td>
+                  <td>Receive ₱150</td>
+                </tr>
+                <tr>
+                  <td>-6 to -10</td>
+                  <td>Pay ₱200</td>
+                  <td>6 to 10</td>
+                  <td>Receive ₱200</td>
+                </tr>
+                <tr>
+                  <td>-11 to -15</td>
+                  <td>Pay ₱300</td>
+                  <td>11 to 15</td>
+                  <td>Receive ₱300</td>
+                </tr>
+                <tr>
+                  <td>-16 to -20</td>
+                  <td>Pay ₱400</td>
+                  <td>16 to 20</td>
+                  <td>Receive ₱400</td>
+                </tr>
+                <tr>
+                  <td>-21 or below</td>
+                  <td>Pay ₱500</td>
+                  <td>21 or above</td>
+                  <td>Receive ₱500</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="manual-note">
+            A Final Net Eco Point score of 0 does not result in a fine or
+            reward.
+          </p>
         </section>
       </div>
     </article>
@@ -274,18 +1369,37 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <a class="footer-brand" href="index.html" aria-label="Over Sa Damit home">
-          <img class="logo-mark" src="images/logo1.png" alt="" />
-          <span class="brand-name">Over Sa Damit</span>
-        </a>
-        <p>[PLACEHOLDER] A tabletop board game about fashion, thrift, and community by Berntley Productions.</p>
-        <a class="footer-social" href="https://www.instagram.com/berntleyproductions" target="_blank" rel="noopener noreferrer" aria-label="Berntley Productions on Instagram">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm11 1.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+        <div class="footer-brand">
+          <img
+            class="logo-mark"
+            src="images/bentley4-logo.png"
+            alt="Berntley Productions"
+          />
+        </div>
+
+        <p>
+          A tabletop board game about fashion, thrift, and
+          community by Berntley Productions.
+        </p>
+
+        <a
+          class="footer-social"
+          href="https://www.instagram.com/oversadamitph"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="oversadamitph on Instagram"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm11 1.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+          </svg>
+
           <span>Instagram</span>
         </a>
       </div>
+
       <div>
         <h4>Explore</h4>
+
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
@@ -294,60 +1408,172 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
+
       <div>
         <h4>Game Specs</h4>
-        <p>2–6 Players<br />Ages 10+<br />45–60 Minute Playtime</p>
+
+        <p>
+          2–6 Players<br />
+          Ages 10+<br />
+          45–60 Minute Playtime
+        </p>
       </div>
+
       <div>
         <h4>Berntley Productions</h4>
-        <p>LPU Manila, Intramuros, Manila<br />hello@berntleyproductions.com</p>
+
+        <p>
+          LPU Manila, Intramuros, Manila<br />
+          hello@berntleyproductions.com
+        </p>
       </div>
     </div>
+
     <div class="wrap legal">
       <span>© Berntley Productions. All rights reserved.</span>
       <span>Over Sa Damit · Tabletop Edition</span>
     </div>
   </footer>
+
   <script src="js/page-motion.js" defer></script>
+
   <script>
     (function () {
       var overlay = document.getElementById("manual-overlay");
+      var completeManualBody = document.getElementById(
+        "complete-manual-body"
+      );
+
       if (!overlay) return;
+
       var panels = overlay.querySelectorAll(".manual-panel");
+
+      /* Build the complete manual from all six individual manuals. */
+      if (completeManualBody) {
+        [
+          "setup",
+          "money",
+          "decks",
+          "specs",
+          "shopping",
+          "eco"
+        ].forEach(function (manualId) {
+          var sourceBody = overlay.querySelector(
+            '[data-manual="' + manualId + '"] .manual-body'
+          );
+
+          if (!sourceBody) return;
+
+          var divider = document.createElement("section");
+          divider.className = "play-section";
+
+          var dividerTitle = document.createElement("p");
+          dividerTitle.className = "kicker red";
+          dividerTitle.textContent =
+            overlay
+              .querySelector('[data-manual="' + manualId + '"] .manual-head h2')
+              .textContent;
+
+          divider.appendChild(dividerTitle);
+          completeManualBody.appendChild(divider);
+
+          Array.from(sourceBody.children).forEach(function (child) {
+            completeManualBody.appendChild(child.cloneNode(true));
+          });
+        });
+      }
 
       function openManual(id) {
         panels.forEach(function (panel) {
-          panel.classList.toggle("is-active", panel.getAttribute("data-manual") === id);
+          panel.classList.toggle(
+            "is-active",
+            panel.getAttribute("data-manual") === id
+          );
         });
+
         overlay.classList.add("is-open");
         overlay.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
-        var active = overlay.querySelector(".manual-panel.is-active .manual-body");
-        if (active) active.scrollTop = 0;
+
+        var activeBody = overlay.querySelector(
+          ".manual-panel.is-active .manual-body"
+        );
+
+        if (activeBody) {
+          activeBody.scrollTop = 0;
+        }
       }
 
       function closeManual() {
         overlay.classList.remove("is-open");
         overlay.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
+
         panels.forEach(function (panel) {
           panel.classList.remove("is-active");
         });
       }
 
-      document.querySelectorAll("[data-open-manual]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          openManual(btn.getAttribute("data-open-manual"));
+      document
+        .querySelectorAll("[data-open-manual]")
+        .forEach(function (button) {
+          button.addEventListener("click", function () {
+            openManual(button.getAttribute("data-open-manual"));
+          });
+        });
+
+      overlay
+        .querySelectorAll("[data-close-manual]")
+        .forEach(function (button) {
+          button.addEventListener("click", closeManual);
+        });
+
+      overlay.addEventListener("click", function (event) {
+        if (event.target === overlay) {
+          closeManual();
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (
+          event.key === "Escape" &&
+          overlay.classList.contains("is-open")
+        ) {
+          closeManual();
+        }
+      });
+    })();
+
+    /* Horizontal card navigation */
+    (function () {
+      var track = document.getElementById("inside-box-track");
+      var previousButton = document.getElementById("inside-box-prev");
+      var nextButton = document.getElementById("inside-box-next");
+
+      if (!track || !previousButton || !nextButton) return;
+
+      function getScrollAmount() {
+        var firstCard = track.querySelector(".inside-box-card");
+
+        if (!firstCard) {
+          return track.clientWidth;
+        }
+
+        return firstCard.getBoundingClientRect().width + 18;
+      }
+
+      previousButton.addEventListener("click", function () {
+        track.scrollBy({
+          left: -getScrollAmount(),
+          behavior: "smooth"
         });
       });
-      overlay.querySelectorAll("[data-close-manual]").forEach(function (btn) {
-        btn.addEventListener("click", closeManual);
-      });
-      overlay.addEventListener("click", function (e) {
-        if (e.target === overlay) closeManual();
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && overlay.classList.contains("is-open")) closeManual();
+
+      nextButton.addEventListener("click", function () {
+        track.scrollBy({
+          left: getScrollAmount(),
+          behavior: "smooth"
+        });
       });
     })();
   </script>
